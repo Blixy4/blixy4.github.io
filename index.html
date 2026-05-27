@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Blaise Ndayishimiye — Engineer & Founder</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@300;400;500&family=DM+Sans:wght@300;400;500;700&display=swap" rel="stylesheet"/>
+<style>
+:root {
+  --bg:       #060d0b;
+  --bg2:      #0c1714;
+  --bg3:      #111f1c;
+  --teal:     #3de8b0;
+  --teal-dim: #2ab88a;
+  --teal-dk:  #1a7a5e;
+  --teal-xs:  #0d2e25;
+  --green:    #5ef2a0;
+  --sage:     #8ecfbf;
+  --muted:    #4a7a6d;
+  --border:   rgba(61,232,176,0.1);
+  --border2:  rgba(61,232,176,0.2);
+  --text:     #d4f0e8;
+  --text2:    #8ecfbf;
+  --mono:     'DM Mono', monospace;
+  --sans:     'DM Sans', sans-serif;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+html{scroll-behavior:smooth;}
+body{background:var(--bg);color:var(--text);font-family:var(--sans);line-height:1.65;overflow-x:hidden;}
+
+body::before{
+  content:'';position:fixed;inset:0;z-index:0;pointer-events:none;
+  background-image:
+    linear-gradient(rgba(61,232,176,0.025) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(61,232,176,0.025) 1px,transparent 1px);
+  background-size:60px 60px;
+}
+
+nav{
+  position:fixed;top:0;left:0;right:0;z-index:100;
+  display:flex;justify-content:space-between;align-items:center;
+  padding:1.1rem 3rem;
+  background:rgba(6,13,11,0.92);
+  backdrop-filter:blur(16px);
+  border-bottom:1px solid var(--border);
+}
+.logo{font-family:var(--mono);font-size:0.9rem;color:var(--teal);text-decoration:none;letter-spacing:0.04em;}
+.logo span{color:var(--sage);}
+nav ul{list-style:none;display:flex;gap:2.5rem;}
+nav a{color:var(--muted);text-decoration:none;font-family:var(--mono);font-size:0.75rem;letter-spacing:0.08em;transition:color 0.2s;}
+nav a:hover{color:var(--teal);}
+
+section{position:relative;z-index:1;}
+
+#hero{
+  min-height:100vh;display:flex;flex-direction:column;justify-content:center;
+  padding:8rem 3rem 5rem;max-width:960px;margin:0 auto;
+}
+.eyebrow{
+  font-family:var(--mono);font-size:0.72rem;color:var(--teal-dim);
+  letter-spacing:0.2em;text-transform:uppercase;margin-bottom:1.8rem;
+  display:flex;align-items:center;gap:0.8rem;
+}
+.eyebrow::before{content:'';width:32px;height:1px;background:var(--teal-dim);}
+h1{font-size:clamp(2.8rem,7vw,5.5rem);font-weight:700;line-height:1.02;letter-spacing:-0.03em;margin-bottom:0.4rem;}
+.h1-dim{color:var(--muted);}
+.h1-acc{color:var(--teal);}
+.hero-desc{font-size:clamp(0.9rem,1.5vw,1.1rem);color:var(--sage);margin-top:1.8rem;max-width:540px;font-weight:300;line-height:1.8;}
+.hero-meta{display:flex;gap:2rem;margin-top:2rem;flex-wrap:wrap;}
+.hero-meta-item{font-family:var(--mono);font-size:0.7rem;color:var(--muted);letter-spacing:0.08em;display:flex;align-items:center;gap:0.5rem;}
+.hero-meta-item::before{content:'//';color:var(--teal-dk);}
+.cta-row{display:flex;gap:1rem;margin-top:2.8rem;flex-wrap:wrap;}
+.btn{font-family:var(--mono);font-size:0.75rem;padding:0.7rem 1.6rem;border-radius:2px;text-decoration:none;letter-spacing:0.06em;transition:all 0.2s;cursor:pointer;display:inline-block;}
+.btn-solid{background:var(--teal);color:var(--bg);border:1px solid var(--teal);}
+.btn-solid:hover{background:transparent;color:var(--teal);}
+.btn-outline{background:transparent;color:var(--sage);border:1px solid var(--border2);}
+.btn-outline:hover{border-color:var(--teal);color:var(--teal);}
+
+.orb{position:absolute;border-radius:50%;filter:blur(120px);pointer-events:none;z-index:0;}
+.orb-a{background:rgba(61,232,176,0.07);width:600px;height:600px;top:-100px;right:-200px;}
+.orb-b{background:rgba(94,242,160,0.05);width:400px;height:400px;bottom:-50px;left:-100px;}
+
+.sec-label{
+  font-family:var(--mono);font-size:0.68rem;color:var(--teal);
+  letter-spacing:0.2em;text-transform:uppercase;
+  display:flex;align-items:center;gap:1rem;margin-bottom:2.5rem;
+}
+.sec-label::after{content:'';flex:1;max-width:120px;height:1px;background:var(--border2);}
+
+#about{padding:7rem 3rem;max-width:960px;margin:0 auto;}
+.about-layout{display:grid;grid-template-columns:1.2fr 1fr;gap:4rem;align-items:start;}
+.about-body{font-size:0.95rem;color:var(--sage);line-height:1.9;font-weight:300;}
+.about-body strong{color:var(--text);font-weight:500;}
+.about-body p+p{margin-top:1.2rem;}
+.kpi-grid{display:grid;grid-template-columns:1fr 1fr;gap:0.8rem;}
+.kpi{background:var(--bg3);border:1px solid var(--border);border-radius:3px;padding:1.2rem 1rem;}
+.kpi-n{font-size:2rem;font-weight:700;color:var(--teal);font-family:var(--mono);line-height:1;}
+.kpi-l{font-family:var(--mono);font-size:0.65rem;color:var(--muted);letter-spacing:0.1em;text-transform:uppercase;margin-top:0.4rem;}
+.company-card{margin-top:1.5rem;background:var(--teal-xs);border:1px solid var(--border2);border-radius:3px;padding:1.2rem 1.4rem;}
+.company-card .c-name{font-family:var(--mono);font-size:0.85rem;color:var(--teal);font-weight:500;}
+.company-card .c-sub{font-size:0.78rem;color:var(--muted);margin-top:0.2rem;}
+
+/* FEATURED PROJECT */
+#featured{padding:7rem 3rem 3rem;max-width:1100px;margin:0 auto;}
+.featured-card{
+  display:grid;grid-template-columns:1fr 1fr;
+  border:1px solid var(--teal-dim);border-radius:4px;overflow:hidden;
+  background:var(--bg2);
+}
+.featured-visual{
+  background:linear-gradient(135deg,#0d6e52 0%,#0a4d3a 50%,#062e22 100%);
+  padding:3rem;display:flex;flex-direction:column;justify-content:center;
+  position:relative;overflow:hidden;min-height:340px;
+}
+.featured-visual::before{
+  content:'';position:absolute;inset:0;
+  background:repeating-linear-gradient(45deg,transparent,transparent 20px,rgba(255,255,255,0.015) 20px,rgba(255,255,255,0.015) 21px);
+}
+.fv-tag{
+  font-family:var(--mono);font-size:0.6rem;letter-spacing:0.18em;text-transform:uppercase;
+  color:rgba(255,255,255,0.5);margin-bottom:1.5rem;position:relative;z-index:1;
+}
+.fv-icon{
+  width:64px;height:64px;background:rgba(255,255,255,0.12);border-radius:12px;
+  display:flex;align-items:center;justify-content:center;margin-bottom:1.5rem;
+  position:relative;z-index:1;
+}
+.fv-icon svg{width:32px;height:32px;fill:rgba(255,255,255,0.9);}
+.fv-name{font-size:2rem;font-weight:700;color:#fff;letter-spacing:-0.02em;position:relative;z-index:1;line-height:1;}
+.fv-sub{font-size:0.8rem;color:rgba(255,255,255,0.5);margin-top:0.5rem;position:relative;z-index:1;font-family:var(--mono);}
+.featured-info{padding:2.5rem;}
+.fi-badge{
+  display:inline-block;font-family:var(--mono);font-size:0.6rem;letter-spacing:0.15em;
+  text-transform:uppercase;background:var(--teal-xs);color:var(--teal);
+  border:1px solid var(--border2);padding:0.25rem 0.7rem;border-radius:2px;margin-bottom:1.5rem;
+}
+.fi-title{font-size:1.1rem;font-weight:500;color:var(--text);margin-bottom:0.8rem;}
+.fi-desc{font-size:0.85rem;color:var(--sage);line-height:1.85;font-weight:300;}
+.fi-chips{display:flex;flex-wrap:wrap;gap:0.4rem;margin-top:1.5rem;}
+.fi-chip{font-family:var(--mono);font-size:0.6rem;padding:0.2rem 0.6rem;border:1px solid var(--border);color:var(--teal-dim);border-radius:2px;}
+.fi-chip.hi{border-color:rgba(61,232,176,0.25);color:var(--teal);}
+
+/* PROJECTS GRID */
+#projects{padding:3rem 3rem 7rem;max-width:1100px;margin:0 auto;}
+.proj-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:1px;background:var(--border);border:1px solid var(--border);}
+.proj-card{background:var(--bg2);padding:1.8rem;transition:background 0.2s;cursor:default;position:relative;}
+.proj-card:hover{background:var(--bg3);}
+.proj-live{
+  position:absolute;top:1.2rem;right:1.2rem;
+  font-family:var(--mono);font-size:0.58rem;letter-spacing:0.15em;
+  background:var(--teal-xs);color:var(--teal);border:1px solid var(--border2);
+  padding:0.2rem 0.55rem;border-radius:2px;text-transform:uppercase;
+}
+.proj-num{font-family:var(--mono);font-size:0.65rem;color:var(--teal-dk);letter-spacing:0.1em;margin-bottom:1rem;}
+.proj-title{font-size:0.95rem;font-weight:500;color:var(--text);margin-bottom:0.5rem;}
+.proj-desc{font-size:0.8rem;color:var(--muted);line-height:1.75;margin-bottom:1.2rem;}
+.chip-row{display:flex;flex-wrap:wrap;gap:0.4rem;}
+.chip{font-family:var(--mono);font-size:0.6rem;padding:0.18rem 0.55rem;border:1px solid var(--border);color:var(--teal-dim);border-radius:2px;letter-spacing:0.04em;}
+.chip.alt{border-color:rgba(94,242,160,0.15);color:var(--green);}
+
+#skills{padding:7rem 3rem;max-width:960px;margin:0 auto;}
+.skill-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:1px;background:var(--border);border:1px solid var(--border);}
+.skill-group{background:var(--bg2);padding:1.6rem;}
+.sg-title{font-family:var(--mono);font-size:0.65rem;color:var(--teal);letter-spacing:0.15em;text-transform:uppercase;margin-bottom:1.2rem;padding-bottom:0.6rem;border-bottom:1px solid var(--border);}
+.skill-item{font-size:0.82rem;color:var(--sage);padding:0.3rem 0;display:flex;align-items:center;gap:0.6rem;font-weight:300;}
+.skill-item::before{content:'';width:4px;height:4px;border-radius:50%;background:var(--teal-dim);flex-shrink:0;}
+
+#contact{padding:7rem 3rem 5rem;max-width:700px;margin:0 auto;}
+.contact-inner{text-align:center;}
+.contact-inner h2{font-size:clamp(2rem,5vw,3.2rem);font-weight:700;letter-spacing:-0.03em;margin:1.5rem 0 1rem;color:var(--text);}
+.contact-inner h2 span{color:var(--teal);}
+.contact-inner p{color:var(--muted);font-size:0.88rem;margin-bottom:2.2rem;line-height:1.8;}
+.contact-links{display:flex;gap:1rem;justify-content:center;flex-wrap:wrap;}
+
+footer{text-align:center;padding:2rem 1rem;font-family:var(--mono);font-size:0.65rem;color:var(--muted);border-top:1px solid var(--border);position:relative;z-index:1;letter-spacing:0.08em;}
+
+@keyframes fadeUp{from{opacity:0;transform:translateY(16px);}to{opacity:1;transform:translateY(0);}}
+.fu{animation:fadeUp 0.65s ease both;}
+.d1{animation-delay:0.08s;}.d2{animation-delay:0.18s;}.d3{animation-delay:0.3s;}.d4{animation-delay:0.44s;}
+
+@media(max-width:680px){
+  nav ul{display:none;}
+  nav{padding:1rem 1.5rem;}
+  #hero,#about,#featured,#projects,#skills,#contact{padding-left:1.5rem;padding-right:1.5rem;}
+  .about-layout{grid-template-columns:1fr;}
+  .featured-card{grid-template-columns:1fr;}
+  h1{font-size:2.4rem;}
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <a class="logo" href="#hero">blixy4<span>.dev</span></a>
+  <ul>
+    <li><a href="#about">about</a></li>
+    <li><a href="#featured">featured</a></li>
+    <li><a href="#projects">projects</a></li>
+    <li><a href="#skills">skills</a></li>
+    <li><a href="#contact">contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="orb orb-a"></div>
+  <div class="orb orb-b"></div>
+  <div class="eyebrow fu">open to collaboration</div>
+  <h1 class="fu d1">Blaise<br><span class="h1-dim">Ndayishimiye</span></h1>
+  <h1 class="fu d1" style="font-size:clamp(1.4rem,3vw,2.4rem);color:var(--teal);margin-top:0.4rem;font-weight:400;">Engineer &amp; Founder</h1>
+  <p class="hero-desc fu d2">Full-stack developer and founder of HelixNova™ Inc. I build cross-platform mobile apps, enterprise desktop systems, and ML-powered tooling — from concept to production.</p>
+  <div class="hero-meta fu d3">
+    <span class="hero-meta-item">HelixNova™ Inc</span>
+    <span class="hero-meta-item">Canada</span>
+    <span class="hero-meta-item">Flutter · Java · ML · Linux</span>
+  </div>
+  <div class="cta-row fu d4">
+    <a class="btn btn-solid" href="#featured">View projects</a>
+    <a class="btn btn-outline" href="https://github.com/Blixy4" target="_blank">GitHub</a>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="sec-label">Profile</div>
+  <div class="about-layout">
+    <div>
+      <div class="about-body">
+        <p>I am <strong>Blaise Ndayishimiye</strong>, a versatile software engineer building products that real people use every day. My work spans mobile development, institutional software, and intelligent data systems.</p>
+        <p>I founded <strong>HelixNova™ Inc</strong>, a technology company operating out of Canada, focused on delivering production-grade software across industries.</p>
+        <p>I have a particular interest in <strong>language technology and NLP</strong> — most notably building digital tools that preserve and extend the reach of African languages. My bilingual dictionary is live on the Play Store and actively used.</p>
+      </div>
+      <div class="company-card">
+        <div class="c-name">HelixNova™ Inc</div>
+        <div class="c-sub">Technology company — Canada</div>
+      </div>
+    </div>
+    <div class="kpi-grid">
+      <div class="kpi"><div class="kpi-n">11+</div><div class="kpi-l">repositories</div></div>
+      <div class="kpi"><div class="kpi-n">2+</div><div class="kpi-l">Play Store apps</div></div>
+      <div class="kpi"><div class="kpi-n">5+</div><div class="kpi-l">tech stacks</div></div>
+      <div class="kpi"><div class="kpi-n">3+</div><div class="kpi-l">years shipping</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- FEATURED: LEXCOLLECTOR -->
+<section id="featured">
+  <div class="sec-label">Featured project</div>
+  <div class="featured-card">
+    <div class="featured-visual">
+      <div class="fv-tag">Desktop application · Windows</div>
+      <div class="fv-icon">
+        <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+          <path d="M4 4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2H4zm0 2h16v12H4V6zm2 2v2h12V8H6zm0 4v2h8v-2H6z"/>
+        </svg>
+      </div>
+      <div class="fv-name">LexCollector</div>
+      <div class="fv-sub">Kirundi Lexicon Collection Platform</div>
+    </div>
+    <div class="featured-info">
+      <div class="fi-badge">Language Technology</div>
+      <div class="fi-title">A dedicated platform for building the Kirundi digital lexicon</div>
+      <div class="fi-desc">
+        LexCollector is a desktop application designed to collect, validate, and structure lexical data for the Kirundi language. It provides linguists and contributors with a clean interface for word entry, definition management, and data export — feeding directly into NLP pipelines and the bilingual dictionary on the Play Store.
+        <br><br>
+        Built with a split-panel design: teal branding on the left, secure authenticated workspace on the right. Runs natively on Windows with local data persistence.
+      </div>
+      <div class="fi-chips">
+        <span class="fi-chip hi">Desktop — Windows</span>
+        <span class="fi-chip hi">Kirundi NLP</span>
+        <span class="fi-chip">Java</span>
+        <span class="fi-chip">Flutter</span>
+        <span class="fi-chip">Local Auth</span>
+        <span class="fi-chip">Lexicography</span>
+        <span class="fi-chip">Data Pipeline</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects">
+  <div class="sec-label">All projects</div>
+  <div class="proj-grid">
+
+    <div class="proj-card">
+      <div class="proj-live">Live</div>
+      <div class="proj-num">01</div>
+      <div class="proj-title">Bilingual Dictionary</div>
+      <div class="proj-desc">Offline-first mobile dictionary preserving Kirundi for a global audience. Thousands of curated entries, zero connectivity required.</div>
+      <div class="chip-row"><span class="chip alt">Play Store</span><span class="chip">Flutter</span><span class="chip">Dart</span><span class="chip">SQLite</span><span class="chip">NLP</span></div>
+    </div>
+
+    <div class="proj-card">
+      <div class="proj-num">02</div>
+      <div class="proj-title">School Management System</div>
+      <div class="proj-desc">End-to-end institutional platform for student records, staff management, grading, and scheduling. Deployed in real educational institutions.</div>
+      <div class="chip-row"><span class="chip">Java</span><span class="chip">System Design</span><span class="chip">Desktop</span><span class="chip">Database</span></div>
+    </div>
+
+    <div class="proj-card">
+      <div class="proj-num">03</div>
+      <div class="proj-title">Payment Platform</div>
+      <div class="proj-desc">Mobile payments infrastructure for local commerce. Multi-branch native Android application with robust transaction architecture.</div>
+      <div class="chip-row"><span class="chip">Java</span><span class="chip">Kotlin</span><span class="chip">Android</span><span class="chip">Finance</span></div>
+    </div>
+
+    <div class="proj-card">
+      <div class="proj-num">04</div>
+      <div class="proj-title">Admin Dashboard</div>
+      <div class="proj-desc">Back-office management platform for users, data, and operations at enterprise scale. Robust desktop interface with layered access control.</div>
+      <div class="chip-row"><span class="chip">Java</span><span class="chip">Desktop</span><span class="chip">Architecture</span></div>
+    </div>
+
+    <div class="proj-card">
+      <div class="proj-num">05</div>
+      <div class="proj-title">Property Management Tool</div>
+      <div class="proj-desc">Handles property records, tenant data, and operational workflows for landlords and property managers. Built for real-world deployment.</div>
+      <div class="chip-row"><span class="chip">Java</span><span class="chip">Desktop</span><span class="chip">System Design</span></div>
+    </div>
+
+    <div class="proj-card">
+      <div class="proj-num">06</div>
+      <div class="proj-title">REST API Service</div>
+      <div class="proj-desc">Clean, documented backend API infrastructure powering mobile and web client applications. Structured for scalability and maintainability.</div>
+      <div class="chip-row"><span class="chip">Java</span><span class="chip">REST</span><span class="chip">Firebase</span><span class="chip">Backend</span></div>
+    </div>
+
+    <div class="proj-card">
+      <div class="proj-num">07</div>
+      <div class="proj-title">Notes — Cross-Platform</div>
+      <div class="proj-desc">Lightweight, fast personal note-taking application. Clean cross-platform mobile experience built entirely with Flutter.</div>
+      <div class="chip-row"><span class="chip">Flutter</span><span class="chip">Dart</span><span class="chip">Mobile</span></div>
+    </div>
+
+    <div class="proj-card">
+      <div class="proj-num">08</div>
+      <div class="proj-title">Transport Tracker</div>
+      <div class="proj-desc">Smart tracking and analytics for cycling and transport use cases. Real-time data with a clean, minimal interface.</div>
+      <div class="chip-row"><span class="chip">Flutter</span><span class="chip">Mobile</span><span class="chip">Tracking</span></div>
+    </div>
+
+    <div class="proj-card">
+      <div class="proj-num">09</div>
+      <div class="proj-title">Web Converter Tool</div>
+      <div class="proj-desc">Browser-based utility for format conversion tasks. Lightweight, fast, and dependency-free.</div>
+      <div class="chip-row"><span class="chip">HTML</span><span class="chip">JavaScript</span><span class="chip">Web</span></div>
+    </div>
+
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills">
+  <div class="sec-label">Skills</div>
+  <div class="skill-grid">
+    <div class="skill-group">
+      <div class="sg-title">Mobile</div>
+      <div class="skill-item">Flutter</div>
+      <div class="skill-item">Dart</div>
+      <div class="skill-item">Android SDK</div>
+      <div class="skill-item">Play Store deployment</div>
+      <div class="skill-item">Kotlin</div>
+    </div>
+    <div class="skill-group">
+      <div class="sg-title">Backend & Systems</div>
+      <div class="skill-item">Java</div>
+      <div class="skill-item">REST API design</div>
+      <div class="skill-item">System architecture</div>
+      <div class="skill-item">Desktop software</div>
+      <div class="skill-item">Firebase</div>
+    </div>
+    <div class="skill-group">
+      <div class="sg-title">ML & Language Tech</div>
+      <div class="skill-item">Python</div>
+      <div class="skill-item">Machine learning</div>
+      <div class="skill-item">NLP & lexicography</div>
+      <div class="skill-item">Data pipelines</div>
+      <div class="skill-item">TensorFlow</div>
+    </div>
+    <div class="skill-group">
+      <div class="sg-title">Infrastructure</div>
+      <div class="skill-item">Linux</div>
+      <div class="skill-item">Git / GitHub / GitLab</div>
+      <div class="skill-item">SQLite & databases</div>
+      <div class="skill-item">CI/CD</div>
+      <div class="skill-item">System design</div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="sec-label" style="justify-content:center;">Contact</div>
+  <div class="contact-inner">
+    <h2>Let's build<br><span>something.</span></h2>
+    <p>Open to collaborations, contracts, and technical conversations.<br>If you have a project worth building — reach out.</p>
+    <div class="contact-links">
+      <a class="btn btn-solid" href="https://github.com/Blixy4" target="_blank">GitHub</a>
+      <a class="btn btn-outline" href="https://play.google.com/store/search?q=english+kirundi" target="_blank">Play Store</a>
+    </div>
+  </div>
+</section>
+
+<footer>Blaise Ndayishimiye &nbsp;&nbsp;/&nbsp;&nbsp; HelixNova™ Inc &nbsp;&nbsp;/&nbsp;&nbsp; Canada</footer>
+
+</body>
+</html>
